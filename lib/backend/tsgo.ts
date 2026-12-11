@@ -57,6 +57,9 @@ interface TsgoProgram {
   getSourceFile(fileName: string): TsgoSourceFile | undefined;
   getSourceFileNames(): readonly string[];
 }
+interface TsgoChecker {
+  getSymbolAtLocation(nodes: readonly TS.Node[]): readonly (unknown | undefined)[];
+}
 interface TsgoProject {
   readonly configFileName: string;
   readonly program: TsgoProgram;
@@ -558,6 +561,34 @@ export function createTsgoBackend(mods: TsgoModules, tsconfigPath: string): Type
     return { backend: 'tsgo', loaded, cached, skipped, skips };
   }
 
+  // A component imported from a module the project cannot resolve has no
+  // type, so its tag is treated as transparent. Say so once per module.
+  const warned = new Set<string>();
+  function warnOnce(key: string, message: string): void {
+    if (warned.has(key)) return;
+    warned.add(key);
+    process.stderr.write(`[html-validate-ember] ${message}\n`);
+  }
+
+  function warnUnresolved(project: TsgoProject, sourceFile: TsgoSourceFile): void {
+    const specifiers = (sourceFile as unknown as TS.SourceFile).statements
+      .filter(syntax.isImportDeclaration)
+      .map((statement) => statement.moduleSpecifier);
+    if (specifiers.length === 0) return;
+    const symbols = (project.checker as TsgoChecker).getSymbolAtLocation(specifiers);
+    specifiers.forEach((specifier, i) => {
+      if (symbols[i] !== undefined || !('text' in specifier) || typeof specifier.text !== 'string') return;
+      const name = specifier.text;
+      const hint = /\.[cm]?[jt]sx?$|\.g[jt]s$/.test(name)
+        ? ''
+        : ' TypeScript 7 resolves a .gts/.gjs module only when the import has the extension (https://github.com/microsoft/TypeScript/issues/64549).';
+      warnOnce(
+        `module:${name}`,
+        `${tsconfigPath}: cannot resolve '${name}' (imported in ${sourceFile.fileName}); its components are treated as transparent.${hint}`,
+      );
+    });
+  }
+
   function open(filename: string, contents: string): OpenedFile | 'no-template' | null {
     for (const snapshot of retired.splice(0)) snapshot.dispose();
     const blocks = templateBlocks(contents, filename);
@@ -596,6 +627,7 @@ export function createTsgoBackend(mods: TsgoModules, tsconfigPath: string): Type
       sourceFile = project?.program.getSourceFile(filename);
     }
     if (!project || !sourceFile?.spanMap) return null;
+    warnUnresolved(project, sourceFile);
     const spanMap = sourceFile.spanMap;
     const program: OpenedFile['program'] = {
       getSourceFile: (name) => project.program.getSourceFile(name) as unknown as TS.SourceFile | undefined,

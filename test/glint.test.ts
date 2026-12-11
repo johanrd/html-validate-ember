@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { extractAttrTypeMap } from '../lib/glint.js';
 import { backendFor, backendKindFor, findTsconfig } from '../lib/backend/index.js';
 
@@ -748,6 +748,26 @@ import Outer from './curry-component-yield-hash-parent.gts';
       liEntry,
       `expected ConditionalElementHelper(@tag="li") to resolve to 'li'; got: ${JSON.stringify(entries)}`,
     ).toBeDefined();
+  });
+});
+
+describe('unresolved imports', () => {
+  it('warns that a .gts import without the extension does not resolve on TypeScript 7', () => {
+    const { filename, contents } = readFixture('extensionless-import-consumer.gts');
+    const write = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+    try {
+      // A unique comment keeps the transform cache from replaying an earlier run.
+      extractAttrTypeMap(filename, `${contents}\n{{! ${Date.now()} }}`);
+      const warnings = write.mock.calls.map(([chunk]) => String(chunk)).filter((m) => m.includes('./anchor-target-href-leaf'));
+      if (backendFor(filename)?.kind === 'tsgo') {
+        expect(warnings).toHaveLength(1);
+        expect(warnings[0]).toContain('microsoft/TypeScript/issues/64549');
+      } else {
+        expect(warnings).toEqual([]);
+      }
+    } finally {
+      write.mockRestore();
+    }
   });
 });
 
