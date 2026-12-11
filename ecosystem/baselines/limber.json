@@ -60,7 +60,7 @@
     },
     {
       "file": "apps/repl/app/templates/docs/embedding.gts",
-      "line": 142,
+      "line": 147,
       "column": 8,
       "severity": "error",
       "ruleId": "close-order",
@@ -68,7 +68,7 @@
     },
     {
       "file": "apps/repl/app/templates/docs/embedding.gts",
-      "line": 159,
+      "line": 164,
       "column": 8,
       "severity": "error",
       "ruleId": "no-implicit-close",
@@ -76,7 +76,7 @@
     },
     {
       "file": "apps/repl/app/templates/docs/embedding.gts",
-      "line": 178,
+      "line": 183,
       "column": 8,
       "severity": "error",
       "ruleId": "close-order",
