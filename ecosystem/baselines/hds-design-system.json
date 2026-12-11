@@ -12,7 +12,7 @@
     },
     {
       "file": "packages/components/src/components/hds/advanced-table/th.gts",
-      "line": 498,
+      "line": 526,
       "column": 20,
       "severity": "warning",
       "ruleId": "prefer-native-element",
@@ -84,7 +84,7 @@
     },
     {
       "file": "packages/components/src/components/hds/dropdown/toggle/button.gts",
-      "line": 146,
+      "line": 151,
       "column": 10,
       "severity": "error",
       "ruleId": "element-permitted-content",
@@ -116,7 +116,7 @@
     },
     {
       "file": "packages/components/src/components/hds/stepper/nav/step.gts",
-      "line": 226,
+      "line": 231,
       "column": 12,
       "severity": "error",
       "ruleId": "element-permitted-content",
@@ -172,7 +172,7 @@
     },
     {
       "file": "showcase/app/components/page-components/advanced-table/sub-sections/base-elements.gts",
-      "line": 1120,
+      "line": 1244,
       "column": 16,
       "severity": "warning",
       "ruleId": "prefer-native-element",
@@ -184,7 +184,7 @@
       "column": 8,
       "severity": "error",
       "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
+      "message": "Element <p> is implicitly closed by adjacent <div>"
     },
     {
       "file": "showcase/app/components/page-components/badge-count/sub-sections/content.gts",
@@ -196,15 +196,15 @@
     },
     {
       "file": "showcase/app/components/page-components/badge/sub-sections/content.gts",
-      "line": 33,
+      "line": 36,
       "column": 8,
       "severity": "error",
       "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
+      "message": "Element <p> is implicitly closed by adjacent <div>"
     },
     {
       "file": "showcase/app/components/page-components/badge/sub-sections/content.gts",
-      "line": 34,
+      "line": 37,
       "column": 59,
       "severity": "error",
       "ruleId": "close-order",
@@ -220,7 +220,7 @@
     },
     {
       "file": "showcase/app/components/page-components/breadcrumb/code-fragments/with-generic-content.gts",
-      "line": 37,
+      "line": 42,
       "column": 10,
       "severity": "error",
       "ruleId": "close-order",
@@ -228,7 +228,7 @@
     },
     {
       "file": "showcase/app/components/page-components/breadcrumb/sub-sections/states.gts",
-      "line": 31,
+      "line": 41,
       "column": 12,
       "severity": "error",
       "ruleId": "no-implicit-close",
@@ -236,7 +236,7 @@
     },
     {
       "file": "showcase/app/components/page-components/breadcrumb/sub-sections/states.gts",
-      "line": 39,
+      "line": 54,
       "column": 12,
       "severity": "error",
       "ruleId": "close-order",
@@ -244,7 +244,7 @@
     },
     {
       "file": "showcase/app/components/page-components/breadcrumb/sub-sections/truncation-options.gts",
-      "line": 58,
+      "line": 61,
       "column": 10,
       "severity": "error",
       "ruleId": "no-implicit-close",
@@ -252,19 +252,11 @@
     },
     {
       "file": "showcase/app/components/page-components/breadcrumb/sub-sections/truncation-options.gts",
-      "line": 63,
+      "line": 68,
       "column": 10,
       "severity": "error",
       "ruleId": "close-order",
       "message": "Stray end tag '</li>'"
-    },
-    {
-      "file": "showcase/app/components/page-components/copy/button/code-fragments/with-modal.gts",
-      "line": 47,
-      "column": 12,
-      "severity": "error",
-      "ruleId": "wcag/h32",
-      "message": "<form> element must have a submit button"
     },
     {
       "file": "showcase/app/components/page-components/dropdown/sub-sections/list-items/checkmark.gts",
@@ -324,7 +316,7 @@
     },
     {
       "file": "showcase/app/components/page-components/dropdown/sub-sections/list-items/checkmark.gts",
-      "line": 164,
+      "line": 168,
       "column": 11,
       "severity": "warning",
       "ruleId": "prefer-native-element",
@@ -332,7 +324,7 @@
     },
     {
       "file": "showcase/app/components/page-components/dropdown/sub-sections/list-items/checkmark.gts",
-      "line": 183,
+      "line": 191,
       "column": 11,
       "severity": "warning",
       "ruleId": "prefer-native-element",
@@ -340,7 +332,7 @@
     },
     {
       "file": "showcase/app/components/page-components/dropdown/sub-sections/list-items/checkmark.gts",
-      "line": 199,
+      "line": 207,
       "column": 11,
       "severity": "warning",
       "ruleId": "prefer-native-element",
@@ -348,7 +340,7 @@
     },
     {
       "file": "showcase/app/components/page-components/dropdown/sub-sections/list-items/checkmark.gts",
-      "line": 218,
+      "line": 231,
       "column": 11,
       "severity": "warning",
       "ruleId": "prefer-native-element",
@@ -372,8 +364,8 @@
     },
     {
       "file": "showcase/app/components/page-components/form/base-elements/sub-sections/label.gts",
-      "line": 61,
-      "column": 10,
+      "line": 65,
+      "column": 12,
       "severity": "error",
       "ruleId": "element-permitted-content",
       "message": "<div> element is not permitted as content under <label>"
@@ -385,54 +377,6 @@
       "severity": "error",
       "ruleId": "element-permitted-content",
       "message": "<div> element is not permitted as content under <label>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/base-elements/sub-sections/legend.gts",
-      "line": 24,
-      "column": 8,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<legend> element is not permitted as content under <div>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/base-elements/sub-sections/legend.gts",
-      "line": 28,
-      "column": 8,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<legend> element is not permitted as content under <div>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/base-elements/sub-sections/legend.gts",
-      "line": 37,
-      "column": 8,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<legend> element is not permitted as content under <div>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/base-elements/sub-sections/legend.gts",
-      "line": 41,
-      "column": 8,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<legend> element is not permitted as content under <div>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/base-elements/sub-sections/legend.gts",
-      "line": 44,
-      "column": 8,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<legend> element is not permitted as content under <div>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/base-elements/sub-sections/legend.gts",
-      "line": 52,
-      "column": 8,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<legend> element is not permitted as content under <div>"
     },
     {
       "file": "showcase/app/components/page-components/form/base-elements/sub-sections/legend.gts",
@@ -473,38 +417,6 @@
       "severity": "error",
       "ruleId": "element-permitted-content",
       "message": "<div> element is not permitted as content under <legend>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/base-elements/sub-sections/legend.gts",
-      "line": 90,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<legend> element is not permitted as content under <div>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/base-elements/sub-sections/legend.gts",
-      "line": 101,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<legend> element is not permitted as content under <div>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/base-elements/sub-sections/legend.gts",
-      "line": 112,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<legend> element is not permitted as content under <div>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/base-elements/sub-sections/legend.gts",
-      "line": 126,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<legend> element is not permitted as content under <div>"
     },
     {
       "file": "showcase/app/components/page-components/form/base-elements/sub-sections/legend.gts",
@@ -563,129 +475,9 @@
       "message": "Attribute \"disabled\" should omit value"
     },
     {
-      "file": "showcase/app/components/page-components/form/key-value-inputs/code-fragments/with-demo-instructions.gts",
-      "line": 22,
-      "column": 6,
-      "severity": "error",
-      "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by adjacent <ul>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/key-value-inputs/code-fragments/with-demo-instructions.gts",
-      "line": 76,
-      "column": 6,
-      "severity": "error",
-      "ruleId": "close-order",
-      "message": "Stray end tag '</p>'"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/key-value-inputs/sub-sections/containers.gts",
-      "line": 46,
-      "column": 22,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<div> element is not permitted as content under <legend>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/key-value-inputs/sub-sections/containers.gts",
-      "line": 47,
-      "column": 26,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<div> element is not permitted as content under <h1>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/key-value-inputs/sub-sections/containers.gts",
-      "line": 53,
-      "column": 23,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<div> element is not permitted as content under <label>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/key-value-inputs/sub-sections/containers.gts",
-      "line": 54,
-      "column": 28,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<div> element is not permitted as content under <h1>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/key-value-inputs/sub-sections/containers.gts",
-      "line": 58,
-      "column": 23,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<div> element is not permitted as content under <label>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/key-value-inputs/sub-sections/containers.gts",
-      "line": 59,
-      "column": 28,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<div> element is not permitted as content under <h1>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/layout/sub-sections/containers.gts",
-      "line": 46,
-      "column": 14,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<div> element is not permitted as content under <span>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/layout/sub-sections/containers.gts",
-      "line": 48,
-      "column": 12,
-      "severity": "error",
-      "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/layout/sub-sections/containers.gts",
-      "line": 50,
-      "column": 12,
-      "severity": "error",
-      "ruleId": "close-order",
-      "message": "Stray end tag '</p>'"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/layout/sub-sections/containers.gts",
-      "line": 61,
-      "column": 16,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<div> element is not permitted as content under <span>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/layout/sub-sections/containers.gts",
-      "line": 63,
-      "column": 14,
-      "severity": "error",
-      "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/layout/sub-sections/containers.gts",
-      "line": 65,
-      "column": 14,
-      "severity": "error",
-      "ruleId": "close-order",
-      "message": "Stray end tag '</p>'"
-    },
-    {
       "file": "showcase/app/components/page-components/form/layout/sub-sections/content.gts",
       "line": 163,
       "column": 18,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<div> element is not permitted as content under <span>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/radio-card/code-fragments/with-group-content.gts",
-      "line": 80,
-      "column": 16,
       "severity": "error",
       "ruleId": "element-permitted-content",
       "message": "<div> element is not permitted as content under <span>"
@@ -700,23 +492,7 @@
     },
     {
       "file": "showcase/app/components/page-components/form/radio-card/sub-sections/group-control.gts",
-      "line": 36,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "wcag/h71",
-      "message": "<fieldset> must have a <legend> as the first child"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/radio-card/sub-sections/group-control.gts",
-      "line": 39,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "wcag/h71",
-      "message": "<fieldset> must have a <legend> as the first child"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/radio-card/sub-sections/group-control.gts",
-      "line": 52,
+      "line": 59,
       "column": 14,
       "severity": "error",
       "ruleId": "element-permitted-content",
@@ -724,115 +500,11 @@
     },
     {
       "file": "showcase/app/components/page-components/form/radio-card/sub-sections/group-control.gts",
-      "line": 58,
+      "line": 65,
       "column": 14,
       "severity": "error",
       "ruleId": "element-permitted-content",
       "message": "<div> element is not permitted as content under <span>"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/radio-card/sub-sections/group-control.gts",
-      "line": 77,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "wcag/h71",
-      "message": "<fieldset> must have a <legend> as the first child"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/radio-card/sub-sections/group-control.gts",
-      "line": 80,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "wcag/h71",
-      "message": "<fieldset> must have a <legend> as the first child"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/radio-card/sub-sections/group-control.gts",
-      "line": 90,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "wcag/h71",
-      "message": "<fieldset> must have a <legend> as the first child"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/radio-card/sub-sections/group-control.gts",
-      "line": 93,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "wcag/h71",
-      "message": "<fieldset> must have a <legend> as the first child"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/radio-card/sub-sections/group-control.gts",
-      "line": 103,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "wcag/h71",
-      "message": "<fieldset> must have a <legend> as the first child"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/radio-card/sub-sections/group-control.gts",
-      "line": 106,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "wcag/h71",
-      "message": "<fieldset> must have a <legend> as the first child"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/radio-card/sub-sections/group-control.gts",
-      "line": 116,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "wcag/h71",
-      "message": "<fieldset> must have a <legend> as the first child"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/radio-card/sub-sections/group-control.gts",
-      "line": 119,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "wcag/h71",
-      "message": "<fieldset> must have a <legend> as the first child"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/radio-card/sub-sections/group-control.gts",
-      "line": 122,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "wcag/h71",
-      "message": "<fieldset> must have a <legend> as the first child"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/radio-card/sub-sections/group-control.gts",
-      "line": 125,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "wcag/h71",
-      "message": "<fieldset> must have a <legend> as the first child"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/radio-card/sub-sections/group-control.gts",
-      "line": 135,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "wcag/h71",
-      "message": "<fieldset> must have a <legend> as the first child"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/radio-card/sub-sections/group-control.gts",
-      "line": 138,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "wcag/h71",
-      "message": "<fieldset> must have a <legend> as the first child"
-    },
-    {
-      "file": "showcase/app/components/page-components/form/radio-card/sub-sections/group-control.gts",
-      "line": 141,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "wcag/h71",
-      "message": "<fieldset> must have a <legend> as the first child"
     },
     {
       "file": "showcase/app/components/page-components/form/radio/sub-sections/base-control.gts",
@@ -972,7 +644,7 @@
     },
     {
       "file": "showcase/app/components/page-components/form/super-select/sub-sections/option-group.gts",
-      "line": 45,
+      "line": 52,
       "column": 18,
       "severity": "error",
       "ruleId": "no-implicit-close",
@@ -980,7 +652,7 @@
     },
     {
       "file": "showcase/app/components/page-components/form/super-select/sub-sections/option-group.gts",
-      "line": 61,
+      "line": 68,
       "column": 18,
       "severity": "error",
       "ruleId": "close-order",
@@ -988,7 +660,7 @@
     },
     {
       "file": "showcase/app/components/page-components/form/super-select/sub-sections/option-group.gts",
-      "line": 76,
+      "line": 83,
       "column": 17,
       "severity": "warning",
       "ruleId": "prefer-native-element",
@@ -996,7 +668,7 @@
     },
     {
       "file": "showcase/app/components/page-components/form/super-select/sub-sections/option-group.gts",
-      "line": 80,
+      "line": 87,
       "column": 18,
       "severity": "error",
       "ruleId": "no-implicit-close",
@@ -1004,7 +676,7 @@
     },
     {
       "file": "showcase/app/components/page-components/form/super-select/sub-sections/option-group.gts",
-      "line": 91,
+      "line": 98,
       "column": 20,
       "severity": "error",
       "ruleId": "no-implicit-close",
@@ -1012,7 +684,7 @@
     },
     {
       "file": "showcase/app/components/page-components/form/super-select/sub-sections/option-group.gts",
-      "line": 105,
+      "line": 112,
       "column": 22,
       "severity": "error",
       "ruleId": "no-implicit-close",
@@ -1020,7 +692,7 @@
     },
     {
       "file": "showcase/app/components/page-components/form/super-select/sub-sections/option-group.gts",
-      "line": 119,
+      "line": 126,
       "column": 22,
       "severity": "error",
       "ruleId": "close-order",
@@ -1028,7 +700,7 @@
     },
     {
       "file": "showcase/app/components/page-components/form/super-select/sub-sections/option-group.gts",
-      "line": 120,
+      "line": 127,
       "column": 20,
       "severity": "error",
       "ruleId": "close-order",
@@ -1036,7 +708,7 @@
     },
     {
       "file": "showcase/app/components/page-components/form/super-select/sub-sections/option-group.gts",
-      "line": 131,
+      "line": 141,
       "column": 18,
       "severity": "error",
       "ruleId": "close-order",
@@ -1140,7 +812,7 @@
     },
     {
       "file": "showcase/app/components/page-components/page-header/sub-sections/complex.gts",
-      "line": 87,
+      "line": 91,
       "column": 8,
       "severity": "error",
       "ruleId": "unique-landmark",
@@ -1148,7 +820,7 @@
     },
     {
       "file": "showcase/app/components/page-components/page-header/sub-sections/complex.gts",
-      "line": 116,
+      "line": 120,
       "column": 8,
       "severity": "error",
       "ruleId": "unique-landmark",
@@ -1184,11 +856,11 @@
       "column": 10,
       "severity": "error",
       "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
+      "message": "Element <p> is implicitly closed by adjacent <div>"
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
-      "line": 124,
+      "line": 129,
       "column": 10,
       "severity": "error",
       "ruleId": "close-order",
@@ -1196,47 +868,47 @@
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
-      "line": 127,
+      "line": 132,
       "column": 10,
       "severity": "error",
       "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
+      "message": "Element <p> is implicitly closed by adjacent <div>"
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
-      "line": 137,
+      "line": 147,
       "column": 10,
       "severity": "error",
       "ruleId": "close-order",
       "message": "Stray end tag '</p>'"
-    },
-    {
-      "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
-      "line": 140,
-      "column": 10,
-      "severity": "error",
-      "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
       "line": 150,
       "column": 10,
       "severity": "error",
+      "ruleId": "no-implicit-close",
+      "message": "Element <p> is implicitly closed by adjacent <div>"
+    },
+    {
+      "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
+      "line": 165,
+      "column": 10,
+      "severity": "error",
       "ruleId": "close-order",
       "message": "Stray end tag '</p>'"
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
-      "line": 159,
+      "line": 174,
       "column": 10,
       "severity": "error",
       "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
+      "message": "Element <p> is implicitly closed by adjacent <div>"
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
-      "line": 163,
+      "line": 181,
       "column": 10,
       "severity": "error",
       "ruleId": "close-order",
@@ -1244,15 +916,15 @@
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
-      "line": 169,
+      "line": 187,
       "column": 10,
       "severity": "error",
       "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
+      "message": "Element <p> is implicitly closed by adjacent <div>"
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
-      "line": 178,
+      "line": 200,
       "column": 10,
       "severity": "error",
       "ruleId": "close-order",
@@ -1260,7 +932,7 @@
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
-      "line": 262,
+      "line": 288,
       "column": 16,
       "severity": "error",
       "ruleId": "element-permitted-content",
@@ -1268,7 +940,7 @@
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
-      "line": 310,
+      "line": 336,
       "column": 16,
       "severity": "error",
       "ruleId": "no-implicit-close",
@@ -1276,7 +948,7 @@
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
-      "line": 320,
+      "line": 350,
       "column": 16,
       "severity": "error",
       "ruleId": "close-order",
@@ -1284,7 +956,7 @@
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
-      "line": 376,
+      "line": 406,
       "column": 24,
       "severity": "error",
       "ruleId": "element-permitted-content",
@@ -1292,47 +964,47 @@
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
-      "line": 451,
-      "column": 16,
-      "severity": "error",
-      "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
-    },
-    {
-      "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
-      "line": 460,
-      "column": 16,
-      "severity": "error",
-      "ruleId": "close-order",
-      "message": "Stray end tag '</p>'"
-    },
-    {
-      "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
-      "line": 465,
-      "column": 16,
-      "severity": "error",
-      "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
-    },
-    {
-      "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
-      "line": 475,
-      "column": 16,
-      "severity": "error",
-      "ruleId": "close-order",
-      "message": "Stray end tag '</p>'"
-    },
-    {
-      "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
-      "line": 480,
-      "column": 16,
-      "severity": "error",
-      "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
-    },
-    {
-      "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
       "line": 490,
+      "column": 16,
+      "severity": "error",
+      "ruleId": "no-implicit-close",
+      "message": "Element <p> is implicitly closed by parent </div>"
+    },
+    {
+      "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
+      "line": 504,
+      "column": 16,
+      "severity": "error",
+      "ruleId": "close-order",
+      "message": "Stray end tag '</p>'"
+    },
+    {
+      "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
+      "line": 509,
+      "column": 16,
+      "severity": "error",
+      "ruleId": "no-implicit-close",
+      "message": "Element <p> is implicitly closed by parent </div>"
+    },
+    {
+      "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
+      "line": 524,
+      "column": 16,
+      "severity": "error",
+      "ruleId": "close-order",
+      "message": "Stray end tag '</p>'"
+    },
+    {
+      "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
+      "line": 529,
+      "column": 16,
+      "severity": "error",
+      "ruleId": "no-implicit-close",
+      "message": "Element <p> is implicitly closed by parent </div>"
+    },
+    {
+      "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/demo.gts",
+      "line": 544,
       "column": 16,
       "severity": "error",
       "ruleId": "close-order",
@@ -1344,11 +1016,11 @@
       "column": 10,
       "severity": "error",
       "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
+      "message": "Element <p> is implicitly closed by adjacent <div>"
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/options.gts",
-      "line": 137,
+      "line": 146,
       "column": 10,
       "severity": "error",
       "ruleId": "close-order",
@@ -1356,15 +1028,15 @@
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/states.gts",
-      "line": 60,
+      "line": 66,
       "column": 10,
       "severity": "error",
       "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
+      "message": "Element <p> is implicitly closed by adjacent <div>"
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/states.gts",
-      "line": 69,
+      "line": 81,
       "column": 10,
       "severity": "error",
       "ruleId": "close-order",
@@ -1372,15 +1044,15 @@
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/states.gts",
-      "line": 70,
+      "line": 82,
       "column": 10,
       "severity": "error",
       "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
+      "message": "Element <p> is implicitly closed by adjacent <div>"
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/states.gts",
-      "line": 79,
+      "line": 97,
       "column": 10,
       "severity": "error",
       "ruleId": "close-order",
@@ -1388,15 +1060,15 @@
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/states.gts",
-      "line": 80,
+      "line": 98,
       "column": 10,
       "severity": "error",
       "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
+      "message": "Element <p> is implicitly closed by adjacent <div>"
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/states.gts",
-      "line": 88,
+      "line": 112,
       "column": 10,
       "severity": "error",
       "ruleId": "close-order",
@@ -1404,16 +1076,8 @@
     },
     {
       "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/states.gts",
-      "line": 124,
+      "line": 148,
       "column": 18,
-      "severity": "error",
-      "ruleId": "element-permitted-content",
-      "message": "<div> element is not permitted as content under <button>"
-    },
-    {
-      "file": "showcase/app/components/page-components/rich-tooltip/sub-sections/toggle.gts",
-      "line": 123,
-      "column": 12,
       "severity": "error",
       "ruleId": "element-permitted-content",
       "message": "<div> element is not permitted as content under <button>"
@@ -1484,7 +1148,7 @@
     },
     {
       "file": "showcase/app/components/page-foundations/focus-ring/sub-sections/components.gts",
-      "line": 405,
+      "line": 469,
       "column": 40,
       "severity": "warning",
       "ruleId": "prefer-native-element",
@@ -1492,7 +1156,7 @@
     },
     {
       "file": "showcase/app/components/page-foundations/focus-ring/sub-sections/components.gts",
-      "line": 414,
+      "line": 478,
       "column": 40,
       "severity": "warning",
       "ruleId": "prefer-native-element",
@@ -1500,7 +1164,7 @@
     },
     {
       "file": "showcase/app/components/page-foundations/focus-ring/sub-sections/components.gts",
-      "line": 430,
+      "line": 494,
       "column": 40,
       "severity": "warning",
       "ruleId": "prefer-native-element",
@@ -1508,7 +1172,7 @@
     },
     {
       "file": "showcase/app/components/page-foundations/focus-ring/sub-sections/components.gts",
-      "line": 439,
+      "line": 503,
       "column": 40,
       "severity": "warning",
       "ruleId": "prefer-native-element",
@@ -1516,7 +1180,7 @@
     },
     {
       "file": "showcase/app/components/page-foundations/focus-ring/sub-sections/components.gts",
-      "line": 452,
+      "line": 516,
       "column": 40,
       "severity": "warning",
       "ruleId": "prefer-native-element",
@@ -1524,7 +1188,7 @@
     },
     {
       "file": "showcase/app/components/page-foundations/focus-ring/sub-sections/components.gts",
-      "line": 461,
+      "line": 525,
       "column": 40,
       "severity": "warning",
       "ruleId": "prefer-native-element",
@@ -1532,7 +1196,7 @@
     },
     {
       "file": "showcase/app/components/page-foundations/focus-ring/sub-sections/components.gts",
-      "line": 513,
+      "line": 581,
       "column": 28,
       "severity": "error",
       "ruleId": "attribute-boolean-style",
@@ -1540,7 +1204,7 @@
     },
     {
       "file": "showcase/app/components/page-foundations/focus-ring/sub-sections/components.gts",
-      "line": 561,
+      "line": 635,
       "column": 25,
       "severity": "error",
       "ruleId": "attribute-boolean-style",
@@ -1548,15 +1212,15 @@
     },
     {
       "file": "showcase/app/components/page-foundations/focus-ring/sub-sections/components.gts",
-      "line": 795,
+      "line": 884,
       "column": 8,
       "severity": "error",
       "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
+      "message": "Element <p> is implicitly closed by adjacent <div>"
     },
     {
       "file": "showcase/app/components/page-foundations/focus-ring/sub-sections/components.gts",
-      "line": 804,
+      "line": 899,
       "column": 8,
       "severity": "error",
       "ruleId": "close-order",
@@ -1564,15 +1228,15 @@
     },
     {
       "file": "showcase/app/components/page-foundations/focus-ring/sub-sections/components.gts",
-      "line": 805,
+      "line": 900,
       "column": 8,
       "severity": "error",
       "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
+      "message": "Element <p> is implicitly closed by adjacent <div>"
     },
     {
       "file": "showcase/app/components/page-foundations/focus-ring/sub-sections/components.gts",
-      "line": 814,
+      "line": 915,
       "column": 8,
       "severity": "error",
       "ruleId": "close-order",
@@ -1580,15 +1244,15 @@
     },
     {
       "file": "showcase/app/components/page-foundations/focus-ring/sub-sections/components.gts",
-      "line": 815,
+      "line": 916,
       "column": 8,
       "severity": "error",
       "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
+      "message": "Element <p> is implicitly closed by adjacent <div>"
     },
     {
       "file": "showcase/app/components/page-foundations/focus-ring/sub-sections/components.gts",
-      "line": 823,
+      "line": 930,
       "column": 8,
       "severity": "error",
       "ruleId": "close-order",
@@ -1596,7 +1260,7 @@
     },
     {
       "file": "showcase/app/components/page-foundations/focus-ring/sub-sections/components.gts",
-      "line": 838,
+      "line": 945,
       "column": 12,
       "severity": "error",
       "ruleId": "element-permitted-content",
@@ -1604,7 +1268,7 @@
     },
     {
       "file": "showcase/app/components/page-foundations/focus-ring/sub-sections/components.gts",
-      "line": 1041,
+      "line": 1173,
       "column": 10,
       "severity": "warning",
       "ruleId": "prefer-native-element",
@@ -1612,7 +1276,7 @@
     },
     {
       "file": "showcase/app/components/page-foundations/focus-ring/sub-sections/components.gts",
-      "line": 1127,
+      "line": 1273,
       "column": 10,
       "severity": "error",
       "ruleId": "element-permitted-content",
@@ -1620,7 +1284,7 @@
     },
     {
       "file": "showcase/app/components/page-foundations/focus-ring/sub-sections/components.gts",
-      "line": 1135,
+      "line": 1281,
       "column": 10,
       "severity": "error",
       "ruleId": "element-permitted-content",
@@ -1632,7 +1296,7 @@
       "column": 12,
       "severity": "error",
       "ruleId": "no-implicit-close",
-      "message": "Element <p> is implicitly closed by parent </div>"
+      "message": "Element <p> is implicitly closed by adjacent <div>"
     },
     {
       "file": "showcase/app/components/page-layouts/flex/sub-sections/display.gts",
@@ -1643,20 +1307,20 @@
       "message": "Stray end tag '</p>'"
     },
     {
+      "file": "showcase/app/components/page-utilities/composite/code-fragments/with-toolbar.gts",
+      "line": 41,
+      "column": 9,
+      "severity": "warning",
+      "ruleId": "prefer-native-element",
+      "message": "Prefer to use the native <select> element"
+    },
+    {
       "file": "website/app/components/doc/cards/deck.gts",
       "line": 36,
       "column": 55,
       "severity": "error",
       "ruleId": "no-redundant-role",
       "message": "Redundant role \"list\" on <ul>"
-    },
-    {
-      "file": "website/app/components/doc/code-group/index.gts",
-      "line": 292,
-      "column": 12,
-      "severity": "error",
-      "ruleId": "wcag/h71",
-      "message": "<fieldset> must have a <legend> as the first child"
     },
     {
       "file": "website/app/components/doc/code-group/language-picker.gts",
@@ -1747,28 +1411,12 @@
       "message": "Redundant role \"list\" on <ul>"
     },
     {
-      "file": "website/app/components/doc/page/sidebar.gjs",
-      "line": 258,
-      "column": 55,
-      "severity": "error",
-      "ruleId": "no-redundant-role",
-      "message": "Redundant role \"list\" on <ul>"
-    },
-    {
       "file": "website/app/components/doc/page/sidecar.gts",
       "line": 33,
       "column": 11,
       "severity": "error",
       "ruleId": "aria-label-misuse",
       "message": "\"aria-labelledby\" is strictly allowed but is not recommended to be used on this element"
-    },
-    {
-      "file": "website/app/components/doc/table-of-contents/collapsible-item.gjs",
-      "line": 47,
-      "column": 49,
-      "severity": "error",
-      "ruleId": "no-redundant-role",
-      "message": "Redundant role \"list\" on <ul>"
     },
     {
       "file": "website/app/components/doc/table-of-contents/index.gjs",

@@ -220,7 +220,7 @@
     },
     {
       "file": "frontend/discourse/admin/components/modal/watched-word-testing.gjs",
-      "line": 162,
+      "line": 166,
       "column": 12,
       "severity": "error",
       "ruleId": "no-implicit-close",
@@ -228,7 +228,7 @@
     },
     {
       "file": "frontend/discourse/admin/components/modal/watched-word-testing.gjs",
-      "line": 183,
+      "line": 187,
       "column": 12,
       "severity": "error",
       "ruleId": "close-order",
@@ -1092,7 +1092,7 @@
     },
     {
       "file": "frontend/discourse/app/components/d-otp/index.gjs",
-      "line": 172,
+      "line": 176,
       "column": 10,
       "severity": "error",
       "ruleId": "no-implicit-input-type",
@@ -1332,7 +1332,7 @@
     },
     {
       "file": "frontend/discourse/app/components/header/contents.gjs",
-      "line": 121,
+      "line": 125,
       "column": 26,
       "severity": "warning",
       "ruleId": "prefer-native-element",
@@ -1588,7 +1588,7 @@
     },
     {
       "file": "frontend/discourse/app/components/nested.gjs",
-      "line": 77,
+      "line": 97,
       "column": 52,
       "severity": "error",
       "ruleId": "aria-label-misuse",
@@ -1596,7 +1596,7 @@
     },
     {
       "file": "frontend/discourse/app/components/nested/context-view.gjs",
-      "line": 108,
+      "line": 126,
       "column": 52,
       "severity": "error",
       "ruleId": "aria-label-misuse",
@@ -1772,7 +1772,7 @@
     },
     {
       "file": "frontend/discourse/app/components/sidebar/common/custom-section.gjs",
-      "line": 70,
+      "line": 89,
       "column": 14,
       "severity": "error",
       "ruleId": "element-permitted-content",
@@ -1780,7 +1780,7 @@
     },
     {
       "file": "frontend/discourse/app/components/sidebar/common/custom-section.gjs",
-      "line": 86,
+      "line": 105,
       "column": 10,
       "severity": "error",
       "ruleId": "element-permitted-content",
@@ -1844,7 +1844,7 @@
     },
     {
       "file": "frontend/discourse/app/components/sidebar/more-section-links.gjs",
-      "line": 111,
+      "line": 121,
       "column": 6,
       "severity": "error",
       "ruleId": "close-order",
@@ -1876,7 +1876,7 @@
     },
     {
       "file": "frontend/discourse/app/components/sidebar/section-link.gjs",
-      "line": 246,
+      "line": 252,
       "column": 18,
       "severity": "error",
       "ruleId": "element-permitted-content",
@@ -1884,7 +1884,7 @@
     },
     {
       "file": "frontend/discourse/app/components/sidebar/section-link.gjs",
-      "line": 313,
+      "line": 319,
       "column": 18,
       "severity": "error",
       "ruleId": "element-permitted-content",

@@ -22,6 +22,7 @@ import { HtmlValidate } from 'html-validate';
 import type { Report, RuleConfig } from 'html-validate';
 
 import plugin from '../index.js';
+import { backendKindFor, findTsconfig } from '../lib/backend/index.js';
 import { dedupeMultipassReport } from '../lib/multipass-dedupe.js';
 
 interface Target {
@@ -412,6 +413,108 @@ async function validateTarget(target: Target, repoDir: string): Promise<{ files:
   return { files: files.length, findings };
 }
 
+// With HVE_TS_BACKEND=tsgo the targets run on TypeScript 7. Their tsconfigs
+// declare no `contentMappers`, so this adds one to each tsconfig the validated
+// files belong to. `typescript-7` and `ember-content-mapper` resolve from this
+// package's node_modules, which `.cache/<name>` sits under. Returns a function
+// that restores the original files, so the cached clones stay unchanged.
+const CONTENT_MAPPERS = '"contentMappers": [{ "package": "ember-content-mapper", "extensions": [".gts", ".gjs"] }],';
+
+function addContentMappers(repoDir: string, files: string[]): () => void {
+  const originals = new Map<string, string>();
+  for (const rel of files) {
+    const tsconfig = findTsconfig(path.join(repoDir, rel));
+    if (!tsconfig || originals.has(tsconfig) || !tsconfig.startsWith(repoDir + path.sep)) continue;
+    const text = fs.readFileSync(tsconfig, 'utf8');
+    if (/"contentMappers"\s*:/.test(text)) continue;
+    const brace = text.indexOf('{');
+    if (brace === -1) continue;
+    originals.set(tsconfig, text);
+    fs.writeFileSync(tsconfig, `${text.slice(0, brace + 1)}\n  ${CONTENT_MAPPERS}${text.slice(brace + 1)}`);
+  }
+  for (const tsconfig of originals.keys()) {
+    process.stderr.write(`  [tsgo] contentMappers added to ${path.relative(repoDir, tsconfig)}\n`);
+  }
+  return () => {
+    for (const [tsconfig, text] of originals) fs.writeFileSync(tsconfig, text);
+  };
+}
+
+// The backends the validated files get type information from, e.g. "tsgo" or
+// "no tsconfig". Read while the tsgo-mode tsconfig edits are in place.
+function typeInfoFor(repoDir: string, files: string[]): string {
+  const kinds = new Set<string>();
+  for (const rel of files) {
+    const tsconfig = findTsconfig(path.join(repoDir, rel));
+    kinds.add(tsconfig?.startsWith(repoDir + path.sep) ? backendKindFor(tsconfig).split(':')[0]! : 'no tsconfig');
+  }
+  return [...kinds].sort().join(', ');
+}
+
+interface ReportEntry {
+  target: Target;
+  files: number;
+  typeInfo: string;
+  findings: Finding[];
+}
+
+// GitHub rejects comments over 65536 characters.
+const REPORT_LIMIT = 60_000;
+
+function cell(text: string): string {
+  return text.replace(/\s+/g, ' ').replace(/&/g, '&amp;').replace(/\|/g, '\\|').replace(/</g, '&lt;');
+}
+
+function topRules(findings: Finding[]): string {
+  const counts = new Map<string, number>();
+  for (const f of findings) counts.set(f.ruleId, (counts.get(f.ruleId) ?? 0) + 1);
+  return [...counts]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 3)
+    .map(([rule, n]) => `\`${rule}\` ×${n}`)
+    .join(', ');
+}
+
+function formatReport(entries: ReportEntry[], rowsPerTarget: number): string {
+  const out = [
+    '<!-- ecosystem-report -->',
+    '## html-validate-ember on real-world Ember repos',
+    '',
+    `Each repo is checked at a pinned commit with \`html-validate-ember:gts-recommended\` and the ecosystem overrides in \`ecosystem/run.ts\`. Type info: ${process.env['HVE_TS_BACKEND'] === 'tsgo' ? 'TypeScript 7 (tsgo) with `ember-content-mapper`' : 'the default backend'}, where the repo installs; "none" means Glint is off for it.`,
+    '',
+    '| Repo | Files | Type info | Errors | Warnings | Top rules |',
+    '|---|---:|---|---:|---:|---|',
+  ];
+  for (const { target, files, typeInfo, findings } of entries) {
+    const { errors, warnings } = countBySeverity(findings);
+    out.push(
+      `| [${target.repo}](https://github.com/${target.repo}/tree/${target.ref}) | ${files} | ${typeInfo} | ${errors} | ${warnings} | ${topRules(findings)} |`,
+    );
+  }
+  for (const { target, findings } of entries) {
+    if (findings.length === 0) continue;
+    out.push('', `<details><summary>${target.repo}: ${findings.length} findings</summary>`, '');
+    out.push('| Where | Rule | Message |', '|---|---|---|');
+    for (const f of findings.slice(0, rowsPerTarget)) {
+      const where = `[${f.file}:${f.line}](https://github.com/${target.repo}/blob/${target.ref}/${f.file}#L${f.line})`;
+      out.push(`| ${where} | ${f.severity === 'warning' ? '⚠️ ' : ''}\`${f.ruleId}\` | ${cell(f.message)} |`);
+    }
+    if (findings.length > rowsPerTarget) out.push('', `… and ${findings.length - rowsPerTarget} more in \`ecosystem/baselines/${target.name}.json\`.`);
+    out.push('', '</details>');
+  }
+  return out.join('\n') + '\n';
+}
+
+function writeReport(file: string, entries: ReportEntry[]): void {
+  let rows = 50;
+  let body = formatReport(entries, rows);
+  while (body.length > REPORT_LIMIT && rows > 0) {
+    rows = Math.floor(rows / 2);
+    body = formatReport(entries, rows);
+  }
+  fs.writeFileSync(file, body);
+}
+
 function findingKey(f: Finding): string {
   return `${f.file}:${f.line}:${f.column}:${f.severity}:${f.ruleId}:${f.message}`;
 }
@@ -472,6 +575,7 @@ async function main(): Promise<void> {
 
   let regressions = 0;
   let crashedTargets = 0;
+  const report: ReportEntry[] = [];
   for (const target of targets) {
     process.stderr.write(`\n=== ${target.name} (${target.repo} @ ${target.ref.slice(0, 12)}) ===\n`);
     const repoDir = ensureClone(target, args.noClone);
@@ -515,17 +619,24 @@ async function main(): Promise<void> {
       // container component's `{{#each}}` over registered items).
       process.env['HVE_GLINT'] = '0';
     }
+    const restoreTsconfigs =
+      useGlint && process.env['HVE_TS_BACKEND'] === 'tsgo'
+        ? addContentMappers(repoDir, listFiles(repoDir, target))
+        : () => {};
+    const typeInfo = useGlint ? typeInfoFor(repoDir, listFiles(repoDir, target)) : 'none';
     let result;
     try {
       result = await validateTarget(target, repoDir);
     } finally {
+      restoreTsconfigs();
       if (prevGlint === undefined) delete process.env['HVE_GLINT'];
       else process.env['HVE_GLINT'] = prevGlint;
     }
     const { files, findings } = result;
+    report.push({ target, files, typeInfo, findings });
     const { errors, warnings } = countBySeverity(findings);
     process.stderr.write(
-      `  files: ${files}\n  findings: ${findings.length} (errors: ${errors}, warnings: ${warnings})${useGlint ? ' (with Glint)' : ' (no Glint)'}\n`,
+      `  files: ${files}\n  findings: ${findings.length} (errors: ${errors}, warnings: ${warnings}) (type info: ${typeInfo})\n`,
     );
 
     // Transformer/parser crashes are plugin bugs, not findings against user
@@ -586,6 +697,9 @@ async function main(): Promise<void> {
     }
     regressions++;
   }
+
+  const reportFile = process.env['ECOSYSTEM_REPORT'];
+  if (reportFile) writeReport(reportFile, report);
 
   if (crashedTargets > 0) {
     process.stderr.write(
