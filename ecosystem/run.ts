@@ -22,6 +22,7 @@ import { HtmlValidate } from 'html-validate';
 import type { Report, RuleConfig } from 'html-validate';
 
 import plugin from '../index.js';
+import { findTsconfig } from '../lib/backend/index.js';
 import { dedupeMultipassReport } from '../lib/multipass-dedupe.js';
 
 interface Target {
@@ -412,6 +413,33 @@ async function validateTarget(target: Target, repoDir: string): Promise<{ files:
   return { files: files.length, findings };
 }
 
+// With HVE_TS_BACKEND=tsgo the targets run on TypeScript 7. Their tsconfigs
+// declare no `contentMappers`, so this adds one to each tsconfig the validated
+// files belong to. `typescript-7` and `ember-content-mapper` resolve from this
+// package's node_modules, which `.cache/<name>` sits under. Returns a function
+// that restores the original files, so the cached clones stay unchanged.
+const CONTENT_MAPPERS = '"contentMappers": [{ "package": "ember-content-mapper", "extensions": [".gts", ".gjs"] }],';
+
+function addContentMappers(repoDir: string, files: string[]): () => void {
+  const originals = new Map<string, string>();
+  for (const rel of files) {
+    const tsconfig = findTsconfig(path.join(repoDir, rel));
+    if (!tsconfig || originals.has(tsconfig) || !tsconfig.startsWith(repoDir + path.sep)) continue;
+    const text = fs.readFileSync(tsconfig, 'utf8');
+    if (/"contentMappers"\s*:/.test(text)) continue;
+    const brace = text.indexOf('{');
+    if (brace === -1) continue;
+    originals.set(tsconfig, text);
+    fs.writeFileSync(tsconfig, `${text.slice(0, brace + 1)}\n  ${CONTENT_MAPPERS}${text.slice(brace + 1)}`);
+  }
+  for (const tsconfig of originals.keys()) {
+    process.stderr.write(`  [tsgo] contentMappers added to ${path.relative(repoDir, tsconfig)}\n`);
+  }
+  return () => {
+    for (const [tsconfig, text] of originals) fs.writeFileSync(tsconfig, text);
+  };
+}
+
 function findingKey(f: Finding): string {
   return `${f.file}:${f.line}:${f.column}:${f.severity}:${f.ruleId}:${f.message}`;
 }
@@ -515,17 +543,22 @@ async function main(): Promise<void> {
       // container component's `{{#each}}` over registered items).
       process.env['HVE_GLINT'] = '0';
     }
+    const restoreTsconfigs =
+      useGlint && process.env['HVE_TS_BACKEND'] === 'tsgo'
+        ? addContentMappers(repoDir, listFiles(repoDir, target))
+        : () => {};
     let result;
     try {
       result = await validateTarget(target, repoDir);
     } finally {
+      restoreTsconfigs();
       if (prevGlint === undefined) delete process.env['HVE_GLINT'];
       else process.env['HVE_GLINT'] = prevGlint;
     }
     const { files, findings } = result;
     const { errors, warnings } = countBySeverity(findings);
     process.stderr.write(
-      `  files: ${files}\n  findings: ${findings.length} (errors: ${errors}, warnings: ${warnings})${useGlint ? ' (with Glint)' : ' (no Glint)'}\n`,
+      `  files: ${files}\n  findings: ${findings.length} (errors: ${errors}, warnings: ${warnings})${useGlint ? ` (with Glint, ${process.env['HVE_TS_BACKEND'] ?? 'auto'} backend)` : ' (no Glint)'}\n`,
     );
 
     // Transformer/parser crashes are plugin bugs, not findings against user

@@ -34,6 +34,10 @@ jobs:
     # type-aware extraction. First run is the slow path (cold caches);
     # subsequent runs hit the pnpm store + clone cache and are much faster.
     timeout-minutes: 60
+    env:
+      # Run Glint type extraction on TypeScript 7; ecosystem/run.ts adds
+      # `contentMappers` to the targets' tsconfigs for the run.
+      HVE_TS_BACKEND: tsgo
     steps:
       - uses: actions/checkout@v4
         with:
