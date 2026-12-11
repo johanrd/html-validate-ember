@@ -2,8 +2,8 @@
   "solution": {
     "html-validate-ember": {
       "impact": "minor",
-      "oldVersion": "0.10.0",
-      "newVersion": "0.11.0",
+      "oldVersion": "0.11.0",
+      "newVersion": "0.12.0",
       "tagName": "latest",
       "constraints": [
         {
@@ -14,5 +14,5 @@
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2026-11-05)\n\n* html-validate-ember 0.11.0 (minor)\n\n#### :rocket: Enhancement\n* `html-validate-ember`\n  * [#67](https://github.com/johanrd/html-validate-ember/pull/67) Move the TypeScript 7 backend to the 7.1 API ([@johanrd](https://github.com/johanrd))\n\n#### Committers: 1\n- Johan Røed ([@johanrd](https://github.com/johanrd))\n"
+  "description": "## Release (2026-12-11)\n\n* html-validate-ember 0.12.0 (minor)\n\n#### :rocket: Enhancement\n* `html-validate-ember`\n  * [#69](https://github.com/johanrd/html-validate-ember/pull/69) Run ecosystem CI on the TypeScript 7 backend ([@johanrd](https://github.com/johanrd))\n\n#### Committers: 1\n- Johan Røed ([@johanrd](https://github.com/johanrd))\n"
 }
